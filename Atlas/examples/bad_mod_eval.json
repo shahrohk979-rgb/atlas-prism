@@ -1,0 +1,7 @@
+{
+  "schema": "ashen-atlas-mod/v1",
+  "id": "bad_mod_eval",
+  "name": "Malicious Pack Test",
+  "description": "javascript:alert(1) eval(doEvil())",
+  "unknownExec": "should be rejected"
+}

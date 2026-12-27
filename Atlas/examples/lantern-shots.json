@@ -1,0 +1,36 @@
+{
+  "scene": "lantern_reach",
+  "resolution": [
+    1280,
+    720
+  ],
+  "cellPx": 8,
+  "seed": 7,
+  "note": "Viewpoint centers are [centerX, centerY, zoom] in world cells and screen-px-per-world-px (1280x720, 1 cell = 8 px).",
+  "shots": [
+    {
+      "name": "Lantern Reach — Arrival from the North Gate",
+      "center": [
+        350,
+        250,
+        0.45
+      ]
+    },
+    {
+      "name": "The High Citadel & Moat",
+      "center": [
+        338,
+        223,
+        1.15
+      ]
+    },
+    {
+      "name": "Lantern Quay & the Bay Wheel",
+      "center": [
+        400,
+        252,
+        1.05
+      ]
+    }
+  ]
+}

@@ -1,0 +1,766 @@
+{
+  "version": 1,
+  "name": "Vaelora Canal Trade District",
+  "description": "A walled 70x45 canal trade district: two central gates, six bastions, three bridges, paved plazas and 106 houses.",
+  "frame": {
+    "x": 480,
+    "y": 220,
+    "w": 70,
+    "h": 45
+  },
+  "owner": "emerald",
+  "modules": {
+    "house": [
+      {
+        "place": "house",
+        "x": 0,
+        "y": 0,
+        "id": "house"
+      }
+    ],
+    "gatehouse": [
+      {
+        "place": "gate",
+        "x": 0,
+        "y": 0,
+        "id": "gate",
+        "facing": 0
+      },
+      {
+        "place": "tower_ballista",
+        "x": -2,
+        "y": 0,
+        "id": "tower_w"
+      },
+      {
+        "place": "tower_ballista",
+        "x": 2,
+        "y": 0,
+        "id": "tower_e"
+      },
+      {
+        "place": "flag",
+        "x": -1,
+        "y": 2,
+        "id": "flag_w"
+      },
+      {
+        "place": "flag",
+        "x": 2,
+        "y": 2,
+        "id": "flag_e"
+      }
+    ]
+  },
+  "layout": [
+    {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 70,
+        "h": 45
+      },
+      "terrain": "grass"
+    },
+    {
+      "rect": {
+        "x": 27,
+        "y": 4,
+        "w": 16,
+        "h": 6
+      },
+      "terrain": "ruins_floor"
+    },
+    {
+      "rect": {
+        "x": 27,
+        "y": 36,
+        "w": 16,
+        "h": 5
+      },
+      "terrain": "ruins_floor"
+    },
+    {
+      "rect": {
+        "x": 4,
+        "y": 21,
+        "w": 62,
+        "h": 4
+      },
+      "terrain": "shallow_water"
+    },
+    {
+      "rect": {
+        "x": 4,
+        "y": 22,
+        "w": 62,
+        "h": 2
+      },
+      "terrain": "deep_water"
+    },
+    {
+      "path": {
+        "points": [
+          [
+            34,
+            0
+          ],
+          [
+            34,
+            1
+          ]
+        ],
+        "type": "road_slate",
+        "width": 2
+      },
+      "id": "main_n_in"
+    },
+    {
+      "path": {
+        "points": [
+          [
+            34,
+            4
+          ],
+          [
+            34,
+            18
+          ]
+        ],
+        "type": "road",
+        "width": 2
+      },
+      "id": "main_n"
+    },
+    {
+      "path": {
+        "points": [
+          [
+            34,
+            27
+          ],
+          [
+            34,
+            40
+          ]
+        ],
+        "type": "road",
+        "width": 2
+      },
+      "id": "main_s"
+    },
+    {
+      "path": {
+        "points": [
+          [
+            34,
+            43
+          ],
+          [
+            34,
+            44
+          ]
+        ],
+        "type": "road_slate",
+        "width": 2
+      },
+      "id": "main_s_in"
+    },
+    {
+      "path": {
+        "points": [
+          [
+            4,
+            19
+          ],
+          [
+            65,
+            19
+          ]
+        ],
+        "type": "road_slate",
+        "width": 2
+      },
+      "id": "quay_n"
+    },
+    {
+      "path": {
+        "points": [
+          [
+            4,
+            25
+          ],
+          [
+            65,
+            25
+          ]
+        ],
+        "type": "road_slate",
+        "width": 2
+      },
+      "id": "quay_s"
+    },
+    {
+      "path": {
+        "points": [
+          [
+            4,
+            11
+          ],
+          [
+            33,
+            11
+          ]
+        ],
+        "type": "road",
+        "width": 2
+      },
+      "id": "lane_nw"
+    },
+    {
+      "path": {
+        "points": [
+          [
+            36,
+            11
+          ],
+          [
+            65,
+            11
+          ]
+        ],
+        "type": "road",
+        "width": 2
+      },
+      "id": "lane_ne"
+    },
+    {
+      "path": {
+        "points": [
+          [
+            4,
+            35
+          ],
+          [
+            33,
+            35
+          ]
+        ],
+        "type": "road",
+        "width": 2
+      },
+      "id": "lane_sw"
+    },
+    {
+      "path": {
+        "points": [
+          [
+            36,
+            35
+          ],
+          [
+            65,
+            35
+          ]
+        ],
+        "type": "road",
+        "width": 2
+      },
+      "id": "lane_se"
+    },
+    {
+      "path": {
+        "points": [
+          [
+            11,
+            4
+          ],
+          [
+            11,
+            18
+          ]
+        ],
+        "type": "road",
+        "width": 2
+      },
+      "id": "street_wn"
+    },
+    {
+      "path": {
+        "points": [
+          [
+            57,
+            4
+          ],
+          [
+            57,
+            18
+          ]
+        ],
+        "type": "road",
+        "width": 2
+      },
+      "id": "street_en"
+    },
+    {
+      "path": {
+        "points": [
+          [
+            11,
+            27
+          ],
+          [
+            11,
+            40
+          ]
+        ],
+        "type": "road",
+        "width": 2
+      },
+      "id": "street_ws"
+    },
+    {
+      "path": {
+        "points": [
+          [
+            57,
+            27
+          ],
+          [
+            57,
+            40
+          ]
+        ],
+        "type": "road",
+        "width": 2
+      },
+      "id": "street_es"
+    },
+    {
+      "place": "tower_bastion",
+      "x": 2,
+      "y": 2,
+      "id": "corner_nw"
+    },
+    {
+      "place": "tower_bastion",
+      "x": 66,
+      "y": 2,
+      "id": "corner_ne"
+    },
+    {
+      "place": "tower_bastion",
+      "x": 2,
+      "y": 41,
+      "id": "corner_sw"
+    },
+    {
+      "place": "tower_bastion",
+      "x": 66,
+      "y": 41,
+      "id": "corner_se"
+    },
+    {
+      "place": "wall",
+      "x": 4,
+      "y": 2,
+      "w": 28,
+      "h": 1,
+      "id": "wall_n_w"
+    },
+    {
+      "place": "wall",
+      "x": 38,
+      "y": 2,
+      "w": 28,
+      "h": 1,
+      "id": "wall_n_e"
+    },
+    {
+      "place": "wall",
+      "x": 4,
+      "y": 42,
+      "w": 28,
+      "h": 1,
+      "id": "wall_s_w"
+    },
+    {
+      "place": "wall",
+      "x": 38,
+      "y": 42,
+      "w": 28,
+      "h": 1,
+      "id": "wall_s_e"
+    },
+    {
+      "place": "wall",
+      "x": 2,
+      "y": 4,
+      "w": 1,
+      "h": 16,
+      "id": "wall_w_n"
+    },
+    {
+      "place": "wall",
+      "x": 2,
+      "y": 22,
+      "w": 1,
+      "h": 19,
+      "id": "wall_w_s"
+    },
+    {
+      "place": "wall",
+      "x": 67,
+      "y": 4,
+      "w": 1,
+      "h": 16,
+      "id": "wall_e_n"
+    },
+    {
+      "place": "wall",
+      "x": 67,
+      "y": 22,
+      "w": 1,
+      "h": 19,
+      "id": "wall_e_s"
+    },
+    {
+      "place": "tower_bastion",
+      "x": 2,
+      "y": 20,
+      "id": "tower_w_mid"
+    },
+    {
+      "place": "tower_bastion",
+      "x": 66,
+      "y": 20,
+      "id": "tower_e_mid"
+    },
+    {
+      "use": "gatehouse",
+      "at": [
+        34,
+        2
+      ],
+      "as": "gate_north"
+    },
+    {
+      "use": "gatehouse",
+      "at": [
+        34,
+        41
+      ],
+      "as": "gate_south"
+    },
+    {
+      "place": "bridge_stone",
+      "x": 33,
+      "y": 21,
+      "w": 4,
+      "h": 4,
+      "id": "bridge_central"
+    },
+    {
+      "place": "bridge_stone",
+      "x": 10,
+      "y": 21,
+      "w": 4,
+      "h": 4,
+      "id": "bridge_west"
+    },
+    {
+      "place": "bridge_stone",
+      "x": 56,
+      "y": 21,
+      "w": 4,
+      "h": 4,
+      "id": "bridge_east"
+    },
+    {
+      "use": "house",
+      "at": [
+        5,
+        4
+      ],
+      "grid": {
+        "cols": 2,
+        "rows": 2,
+        "offset": [
+          3,
+          3
+        ]
+      },
+      "as": "h_wn_w"
+    },
+    {
+      "use": "house",
+      "at": [
+        13,
+        5
+      ],
+      "grid": {
+        "cols": 5,
+        "rows": 2,
+        "offset": [
+          3,
+          3
+        ]
+      },
+      "as": "h_wn_mid"
+    },
+    {
+      "use": "house",
+      "at": [
+        5,
+        14
+      ],
+      "grid": {
+        "cols": 2,
+        "rows": 2,
+        "offset": [
+          3,
+          3
+        ]
+      },
+      "as": "h_wn_sw"
+    },
+    {
+      "use": "house",
+      "at": [
+        14,
+        14
+      ],
+      "grid": {
+        "cols": 6,
+        "rows": 2,
+        "offset": [
+          3,
+          3
+        ]
+      },
+      "as": "h_wn_se"
+    },
+    {
+      "use": "house",
+      "at": [
+        44,
+        5
+      ],
+      "grid": {
+        "cols": 4,
+        "rows": 2,
+        "offset": [
+          3,
+          3
+        ]
+      },
+      "as": "h_en_mid"
+    },
+    {
+      "use": "house",
+      "at": [
+        60,
+        5
+      ],
+      "grid": {
+        "cols": 2,
+        "rows": 2,
+        "offset": [
+          3,
+          3
+        ]
+      },
+      "as": "h_en_e"
+    },
+    {
+      "use": "house",
+      "at": [
+        37,
+        14
+      ],
+      "grid": {
+        "cols": 7,
+        "rows": 2,
+        "offset": [
+          3,
+          3
+        ]
+      },
+      "as": "h_en_w"
+    },
+    {
+      "use": "house",
+      "at": [
+        60,
+        14
+      ],
+      "grid": {
+        "cols": 2,
+        "rows": 2,
+        "offset": [
+          3,
+          3
+        ]
+      },
+      "as": "h_en_e2"
+    },
+    {
+      "use": "house",
+      "at": [
+        5,
+        28
+      ],
+      "grid": {
+        "cols": 2,
+        "rows": 2,
+        "offset": [
+          3,
+          3
+        ]
+      },
+      "as": "h_ws_w"
+    },
+    {
+      "use": "house",
+      "at": [
+        14,
+        28
+      ],
+      "grid": {
+        "cols": 6,
+        "rows": 2,
+        "offset": [
+          3,
+          3
+        ]
+      },
+      "as": "h_ws_mid"
+    },
+    {
+      "use": "house",
+      "at": [
+        37,
+        28
+      ],
+      "grid": {
+        "cols": 7,
+        "rows": 2,
+        "offset": [
+          3,
+          3
+        ]
+      },
+      "as": "h_es_mid"
+    },
+    {
+      "use": "house",
+      "at": [
+        60,
+        28
+      ],
+      "grid": {
+        "cols": 2,
+        "rows": 2,
+        "offset": [
+          3,
+          3
+        ]
+      },
+      "as": "h_es_e"
+    },
+    {
+      "use": "house",
+      "at": [
+        5,
+        38
+      ],
+      "grid": {
+        "cols": 2,
+        "rows": 1,
+        "offset": [
+          3,
+          3
+        ]
+      },
+      "as": "h_sw_w"
+    },
+    {
+      "use": "house",
+      "at": [
+        14,
+        38
+      ],
+      "grid": {
+        "cols": 4,
+        "rows": 1,
+        "offset": [
+          3,
+          3
+        ]
+      },
+      "as": "h_sw_mid"
+    },
+    {
+      "use": "house",
+      "at": [
+        44,
+        38
+      ],
+      "grid": {
+        "cols": 4,
+        "rows": 1,
+        "offset": [
+          3,
+          3
+        ]
+      },
+      "as": "h_se_mid"
+    },
+    {
+      "use": "house",
+      "at": [
+        60,
+        38
+      ],
+      "grid": {
+        "cols": 2,
+        "rows": 1,
+        "offset": [
+          3,
+          3
+        ]
+      },
+      "as": "h_se_e"
+    },
+    {
+      "mirror": "x",
+      "axis": 34.5,
+      "of": [
+        {
+          "place": "flag",
+          "x": 29,
+          "y": 8,
+          "id": "plaza_n_w"
+        },
+        {
+          "place": "flag",
+          "x": 29,
+          "y": 37,
+          "id": "plaza_s_w"
+        }
+      ]
+    },
+    {
+      "camera": {
+        "id": "cam_district",
+        "t": 0,
+        "cmd": "close",
+        "x": "center",
+        "y": "center",
+        "zoom": 1.9,
+        "easing": "hold",
+        "label": "Canal Trade District"
+      }
+    }
+  ]
+}

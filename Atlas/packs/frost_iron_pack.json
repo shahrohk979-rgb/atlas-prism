@@ -1,0 +1,89 @@
+{
+  "schema": "ashen-atlas-mod/v1",
+  "id": "frost_iron_pack",
+  "name": "Frost & Iron Film Pack",
+  "version": "1.0.0",
+  "author": "Ashen Atlas Team",
+  "description": "Data-only visual/crafting mod pack: swaps ash/grass/lava palettes for dramatic cold-slate vs molten-gold cinema look, adds Frostguard faction styling, custom 8x8 crown banner sprite matrix, Starsteel item + recipe, and denser golden embers.",
+  "paletteOverrides": {
+    "grass": ["#1d4f49", "#2a695f", "#3d8576", "#58a694"],
+    "ash": ["#4d627d", "#68809e", "#8ca4bf", "#b8cce0"],
+    "basalt": ["#233245", "#32455c", "#425973", "#5a7391"],
+    "rust": ["#3a4b63", "#4e627d", "#657d99", "#87a0ba"],
+    "lava": ["#163d66", "#2167a8", "#3ea2e8", "#9ee6ff", "#f0fcff"]
+  },
+  "factions": [
+    {
+      "id": 4,
+      "key": "cobalt",
+      "name": "Frostguard Pact",
+      "edge": "#061326",
+      "mid": "#1f6fb8",
+      "core": "#5ce1ff",
+      "hi": "#e0faff",
+      "territory": "rgba(92,225,255,0.26)"
+    }
+  ],
+  "spriteMatrices": {
+    "insignia_starsteel": {
+      "w": 8,
+      "h": 8,
+      "palette": {
+        ".": null,
+        "o": "#0d1320",
+        "c": "#5ce1ff",
+        "g": "#ffd24a",
+        "w": "#f2fcff"
+      },
+      "rows": [
+        "...oo...",
+        "..oggo..",
+        ".ocwwco.",
+        "ogwccwgo",
+        "ogwccwgo",
+        ".ocwwco.",
+        "..oggo..",
+        "...oo..."
+      ]
+    },
+    "flag_badge": {
+      "w": 6,
+      "h": 6,
+      "palette": {
+        ".": null,
+        "o": "#120c0a",
+        "g": "#ffd447",
+        "w": "#fff7d1"
+      },
+      "rows": [
+        "..oo..",
+        ".owwo.",
+        "owggwo",
+        "owggwo",
+        ".oggo.",
+        "..oo.."
+      ]
+    }
+  },
+  "items": [
+    { "id": "starsteel_ingot", "name": "Starsteel Ingot", "kind": "crafted" }
+  ],
+  "recipes": [
+    {
+      "id": "starsteel_ingot",
+      "name": "Forge Starsteel",
+      "inputs": { "iron_ingot": 1, "crystal": 1 },
+      "outputs": { "starsteel_ingot": 1 }
+    }
+  ],
+  "particles": {
+    "ashColor": "#a8c7e0",
+    "ashAlpha": 0.48,
+    "ashCount": 120,
+    "ashSpeed": 1.35,
+    "emberHot": "#ffe66d",
+    "emberCool": "#ff6a26",
+    "emberCount": 110,
+    "emberSpeed": 1.25
+  }
+}

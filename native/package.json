@@ -1,0 +1,16 @@
+{
+  "name": "atlas-native-render",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline native CLI movie renderer for Atlas JS pixel studio (Node + Skia via @napi-rs/canvas + ffmpeg)",
+  "main": "render.cjs",
+  "bin": { "atlas-render": "render.cjs" },
+  "scripts": {
+    "test": "node tests/run.cjs",
+    "smoke": "node tests/smoke.cjs"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}

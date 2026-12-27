@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "frame": { "x": 0, "y": 0, "w": 10, "h": 10 },
+  "layout": [
+    { "rect": { "x": 8, "y": 2, "w": 5, "h": 2 }, "terrain": "grass" }
+  ]
+}

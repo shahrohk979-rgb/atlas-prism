@@ -1,0 +1,20 @@
+[
+  {
+    "id": "water_quenches_lava_crust",
+    "when": { "mat": "lava", "adjMat": "water", "minHeat": 0.4 },
+    "then": { "setMat": "stone", "emitSteam": true, "emitEvent": true },
+    "chance": 1.0
+  },
+  {
+    "id": "dry_wood_scorch",
+    "when": { "mat": "wood", "maxWet": 0.22, "minHeat": 0.55 },
+    "then": { "addHp": -12, "addHeat": 0.05 },
+    "chance": 1.0
+  },
+  {
+    "id": "flowing_soil_soften",
+    "when": { "mat": "soil", "adjMat": "water", "minWet": 0.5 },
+    "then": { "addHp": -4 },
+    "chance": 0.75
+  }
+]

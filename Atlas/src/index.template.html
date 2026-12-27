@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ashen Gorge Atlas — War Film Director Studio</title>
+<!-- ATLAS_CSS -->
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-dot"></span>ASHEN ATLAS</div>
+    <select id="scenario-select" title="Select authored film take across Vaelora &amp; Khar-Vesh"></select>
+    <select id="realm-select" aria-label="Art realm" title="Select Kiln &amp; Tide art direction realm">
+      <option value="tide" selected>Tide March</option>
+      <option value="ember">Ember Rift</option>
+      <option value="star">Star Salt</option>
+    </select>
+    <div class="sep"></div>
+    <button id="btn-restart" title="Restart take at 0.00s (R)">&#x23EE;</button>
+    <button id="btn-step-back" title="Step back 1 frame (Left arrow)">&#x25C1;</button>
+    <button id="btn-play" class="primary" title="Play / Pause film playback (Space)">Play</button>
+    <button id="btn-step-fwd" title="Step forward 1 frame (Right arrow)">&#x25B7;</button>
+    <select id="speed-select" title="Playback speed multiplier">
+      <option value="0.25">0.25x</option>
+      <option value="0.5">0.5x</option>
+      <option value="1" selected>1x</option>
+      <option value="2">2x</option>
+      <option value="4">4x</option>
+    </select>
+    <div id="time-readout">0.00 / 20.00s</div>
+    <div class="sep"></div>
+    <button id="btn-undo" title="Undo edit (Ctrl+Z)">Undo</button>
+    <button id="btn-redo" title="Redo edit (Ctrl+Y)">Redo</button>
+    <button id="btn-save-local" title="Save scene to browser storage">Save</button>
+    <button id="btn-load-local" title="Reload scene from browser storage">Reload</button>
+    <button id="btn-export-json" title="Export portable UTF-8 scene JSON">Export</button>
+    <button id="btn-import-json" title="Import UTF-8 scene JSON file">Import</button>
+    <input id="file-import-json" type="file" accept=".json,application/json" style="display:none" />
+    <div class="sep"></div>
+    <button id="btn-record-film" title="Record silent WebM from stage (or inspect offline ffmpeg script)">Film</button>
+    <button id="btn-clean-ui" title="Hide all UI chrome for pure film view (H)">Hide UI</button>
+    <button id="btn-help" title="Controls, shortcuts &amp; novice guide (?)">Help</button>
+  </header>
+
+  <aside id="sidebar">
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="edit" title="Terrain brush, layers &amp; viewport">Edit</button>
+      <button class="tab-btn" data-tab="build" title="Modular buildings, bridges &amp; blueprints">Build</button>
+      <button class="tab-btn" data-tab="craft" title="Materials inventory, harvest &amp; recipes">Craft</button>
+      <button class="tab-btn" data-tab="army" title="Authored unit groups, waypoints &amp; orders">Army</button>
+      <button class="tab-btn" data-tab="camera" title="Named camera commands &amp; keyframes">Cam</button>
+      <button class="tab-btn" data-tab="mod" title="Orbital generator, links, rules, pulses &amp; mods">Forge</button>
+    </nav>
+
+    <!-- EDIT TAB -->
+    <div class="tab-pane active" data-pane="edit">
+      <div class="section">
+        <div class="section-title">Active Tool</div>
+        <div class="grid3">
+          <button class="tool-btn active" data-tool="pan" title="Pan &amp; select (or middle-drag / Space+drag)">Select</button>
+          <button class="tool-btn" data-tool="terrain" title="Paint terrain cells">Terrain</button>
+          <button class="tool-btn" data-tool="material" title="Paint composable material layer (wet/heat/hp)">Material</button>
+          <button class="tool-btn" data-tool="resource" title="Paint resource nodes">Resource</button>
+          <button class="tool-btn" data-tool="owner" title="Paint territory control">Owner</button>
+          <button class="tool-btn" data-tool="erase" title="Erase structure under click">Erase</button>
+          <button class="tool-btn" data-tool="harvest" title="Harvest resource cell into inventory">Harvest</button>
+        </div>
+        <div class="row-between">
+          <span class="muted">Brush Radius: <strong id="brush-val">2</strong></span>
+          <input id="brush-radius" type="range" min="0" max="8" value="2" style="width:140px" />
+        </div>
+        <div class="row-between">
+          <label><input id="chk-sandbox" type="checkbox" checked /> Sandbox (Free Build)</label>
+          <button id="btn-fit-world" title="Frame full world or fleet">Fit View</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Material Brush <span class="muted">(Shared World Layer)</span></div>
+        <div class="grid2">
+          <label class="field">Material
+            <select id="material-select"></select>
+          </label>
+          <label class="field">Wetness (<span id="mat-wet-val">0.0</span>)
+            <input id="mat-wet" type="range" min="0" max="1" step="0.05" value="0" />
+          </label>
+          <label class="field">Heat (<span id="mat-heat-val">0.0</span>)
+            <input id="mat-heat" type="range" min="0" max="1" step="0.05" value="0" />
+          </label>
+          <label class="field">Flow X (<span id="mat-flow-val">0.0</span>)
+            <input id="mat-flow" type="range" min="-1" max="1" step="0.1" value="0" />
+          </label>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Terrain Brush (16 Biomes)</div>
+        <div id="terrain-swatches" class="swatch-grid"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Resource &amp; Faction Owner</div>
+        <div class="grid2">
+          <label class="field">Resource Node
+            <select id="resource-select"></select>
+          </label>
+          <label class="field">Faction Owner
+            <select id="owner-select"></select>
+          </label>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Viewport Overlays</div>
+        <div class="grid2">
+          <label><input id="chk-labels" type="checkbox" checked /> Map Labels</label>
+          <label><input id="chk-territory" type="checkbox" checked /> Territory Tint</label>
+          <label><input id="chk-paths" type="checkbox" checked /> Waypoint Paths</label>
+          <label><input id="chk-grid" type="checkbox" /> Cell Grid</label>
+          <label><input id="chk-materials" type="checkbox" checked /> Material Overlay</label>
+          <label><input id="chk-links" type="checkbox" checked /> Power Links</label>
+        </div>
+        <div id="edit-cell-info" class="status-msg" style="max-height:76px">Hover map to inspect terrain, material HP/wet/heat/perm &amp; room state.</div>
+      </div>
+    </div>
+
+    <!-- BUILD TAB -->
+    <div class="tab-pane" data-pane="build">
+      <div class="section">
+        <div class="section-title"><span>Placement Owner</span><span id="build-sel-label" class="muted">None</span></div>
+        <select id="build-owner-select"></select>
+        <div class="row">
+          <label class="field" style="flex:1">Facing (deg)<input id="build-facing" type="number" value="180" step="15" /></label>
+          <button id="btn-place-cancel" title="Return to Select tool">Cancel</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Modular Construction Kit</div>
+        <div id="structure-kit" class="grid2"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Blueprint Stamps</div>
+        <div id="blueprint-kit" class="grid2"></div>
+        <div class="row">
+          <input id="prefab-name" type="text" placeholder="Custom prefab name" style="flex:1" />
+          <button id="btn-save-prefab" title="Save structures near camera center as reusable prefab">Save Here</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CRAFT TAB -->
+    <div class="tab-pane" data-pane="craft">
+      <div class="section">
+        <div class="section-title">Material Inventory <span class="muted">(Harvest tool adds raw)</span></div>
+        <div id="inventory-list" class="inv-grid"></div>
+      </div>
+      <div class="section">
+        <div class="section-title">Crafting Recipes</div>
+        <div id="recipe-list" style="display:flex;flex-direction:column;gap:4px"></div>
+      </div>
+    </div>
+
+    <!-- ARMY TAB -->
+    <div class="tab-pane" data-pane="army">
+      <div class="section">
+        <div class="section-title"><span>Authored Unit Groups</span><button id="btn-add-group">+ New</button></div>
+        <div id="group-list" style="display:flex;flex-direction:column;gap:4px;max-height:160px;overflow-y:auto"></div>
+      </div>
+      <div id="group-editor" class="section">
+        <div class="section-title">Selected Group Properties</div>
+        <div class="muted">Select a group above to edit waypoints, formation, orders, and commander.</div>
+      </div>
+    </div>
+
+    <!-- CAMERA TAB -->
+    <div class="tab-pane" data-pane="camera">
+      <div class="section">
+        <div class="section-title">Named Camera Commands</div>
+        <div class="grid3">
+          <button id="cam-wide" title="Wide establishing view">Wide</button>
+          <button id="cam-river" title="Focus River Works materials &amp; links">River</button>
+          <button id="cam-fleet" title="Wide orbital fleet parade view">Fleet</button>
+          <button id="cam-room" title="Close-up orbital cutaway room interior">Room</button>
+          <button id="cam-vaelora" title="Frame western Vaelora &amp; Sable Ford">Vaelora</button>
+          <button id="cam-gorge" title="Close on Ashen Gorge lava bridges">Gorge</button>
+          <button id="cam-fort" title="Wide on Fort Magma citadel">Fort</button>
+          <button id="cam-close" title="Zoom in close at current center">Close</button>
+          <button id="cam-hold" title="Hold camera key at current t">Hold Key</button>
+        </div>
+        <label><input id="chk-auto-cam" type="checkbox" checked /> Play Authored Camera Track (auto-yields on pan/zoom)</label>
+      </div>
+      <div class="section">
+        <div class="section-title"><span>Camera Keyframes</span><button id="btn-add-camkey">+ Key @ t</button></div>
+        <div id="camkey-list" style="display:flex;flex-direction:column;gap:4px;max-height:240px;overflow-y:auto"></div>
+      </div>
+    </div>
+
+    <!-- FORGE / MOD TAB -->
+    <div class="tab-pane" data-pane="mod">
+      <div class="section">
+        <div class="section-title">Orbital Fleet &amp; Cutaway Generator</div>
+        <div class="grid2">
+          <label class="field">Seed<input id="orb-seed" type="number" value="20261299" step="1" /></label>
+          <label class="field">Scale
+            <select id="orb-scale">
+              <option value="small">Small</option>
+              <option value="standard" selected>Standard</option>
+              <option value="massive">Massive</option>
+            </select>
+          </label>
+          <label class="field">Ships (1–5)<input id="orb-ships" type="number" min="1" max="5" value="3" /></label>
+          <label class="field">Rooms (4–12)<input id="orb-rooms" type="number" min="4" max="12" value="8" /></label>
+        </div>
+        <div class="grid2">
+          <label><input id="orb-vacuum" type="checkbox" checked /> Vacuum</label>
+          <label><input id="orb-gravity" type="checkbox" checked /> Artif. Gravity</label>
+          <label><input id="orb-linked" type="checkbox" checked /> Power Linked</label>
+          <label><input id="orb-breach" type="checkbox" /> Breach Airlock</label>
+        </div>
+        <button id="btn-gen-orbital" class="primary">Generate Orbital Scene</button>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span>Component Links</span><span id="net-summary" class="muted">0/0</span></div>
+        <div id="link-list" style="display:flex;flex-direction:column;gap:3px;max-height:110px;overflow-y:auto"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Fictional Impact Pulse (Shielded)</div>
+        <div class="grid3">
+          <label class="field">Radius<input id="pulse-rad" type="number" min="2" max="40" value="11" /></label>
+          <label class="field">Strength<input id="pulse-str" type="number" min="10" max="400" value="130" /></label>
+          <button id="btn-trigger-pulse" class="primary" style="align-self:end">Pulse @ Cam</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Safe Material Rules (JSON, No Eval)</div>
+        <textarea id="rules-json-input" rows="5">[]</textarea>
+        <div class="row">
+          <button id="btn-apply-rules" style="flex:1">Apply Rules</button>
+          <button id="btn-reset-rules">Default</button>
+        </div>
+        <div id="rules-status" class="status-msg">Bounded declarative rules only.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Data-Only Mod Packs (No Eval)</div>
+        <div class="row">
+          <button id="btn-toggle-sample-mod" style="flex:1">Toggle Frost &amp; Iron Pack</button>
+          <button id="btn-import-mod">Load JSON</button>
+          <input id="file-import-mod" type="file" accept=".json,application/json" style="display:none" />
+        </div>
+        <div id="mod-status" class="status-msg">Active mods: none (baseline approved Neon W1).</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">JSON Batch Command Entry</div>
+        <div class="muted">Same atomic ops schema as <code>node cli.js apply</code>:</div>
+        <textarea id="json-cmd-input" rows="6">[
+  { "op": "place_structure", "type": "flag", "x": 688, "y": 266, "owner": "emerald" }
+]</textarea>
+        <div class="row">
+          <button id="btn-run-json" class="primary" style="flex:1">Apply Transaction</button>
+          <button id="btn-clear-json">Reset</button>
+        </div>
+        <div id="json-cmd-status" class="status-msg">Ready.</div>
+      </div>
+    </div>
+  </aside>
+
+  <main id="stage-wrap">
+    <canvas id="stage-canvas"></canvas>
+    <div id="telemetry-box"></div>
+    <div id="event-toast"></div>
+    <div id="minimap-box">
+      <canvas id="minimap-canvas" width="256" height="128"></canvas>
+      <div class="mini-caption"><span id="mini-coords">512, 256</span><span id="mini-zoom">0.16x</span></div>
+    </div>
+  </main>
+
+  <footer id="timeline">
+    <span class="muted" id="tl-take-name" style="max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Take</span>
+    <div id="scrub-wrap">
+      <input id="scrub-slider" type="range" min="0" max="20" step="0.033333" value="0" />
+      <div id="key-markers"></div>
+    </div>
+    <button id="btn-cam-track-snap" title="Jump camera track to current playback time">Track Cam</button>
+  </footer>
+</div>
+
+<button id="clean-exit-btn" title="Exit clean film view (H)">Show UI (H)</button>
+
+<div id="help-modal" class="modal-backdrop">
+  <div class="modal">
+    <h2>Ashen Gorge Atlas — Director Guide</h2>
+    <p>Two-continent open-map war film director studio. Preserves Ashen Gorge Neon's pixel-art style and original W1 sprites (towers, rotating 24-angle ballistas, braziers, gears, pennants, crystals, magma splashes) with <strong>zero autonomous AI</strong> and <strong>100% offline portability</strong>.</p>
+    <h3>Controls</h3>
+    <ul>
+      <li><span class="kbd">Drag</span> (Select tool) or <span class="kbd">Middle-Drag</span>: Pan freely across Vaelora &amp; Khar-Vesh (auto-releases camera track so nothing forces zoom).</li>
+      <li><span class="kbd">Wheel</span> / Pinch: Smooth zoom from full two-continent overview to pixel close-up.</li>
+      <li><span class="kbd">Click Minimap</span>: Jump instantly anywhere on either continent.</li>
+      <li><span class="kbd">Space</span>: Play / Pause &nbsp; <span class="kbd">&larr;</span>/<span class="kbd">&rarr;</span>: Deterministic 1-frame step (30fps) &nbsp; <span class="kbd">R</span>: Restart &nbsp; <span class="kbd">H</span>: Hide UI for full film.</li>
+      <li><span class="kbd">Ctrl+Z</span> / <span class="kbd">Ctrl+Y</span>: Undo / Redo &nbsp; <span class="kbd">1-6</span>: Switch editor tabs.</li>
+    </ul>
+    <h3>World Rules</h3>
+    <ul>
+      <li><strong>Terrain:</strong> Deep water, mountain peaks, and intact enemy walls block land marches. Roads boost speed (1.35x-1.45x). Shallow fords slow movement (0.45x) with water splashes.</li>
+      <li><strong>Lava &amp; Bridges:</strong> Exposed molten lava kills and sinks units with magma splashes unless crossing an intact <em>Stone Bridge</em> or <em>Chain Timber Bridge</em>. Ballista knockback off bridge edges causes fiery falls!</li>
+      <li><strong>Sieges &amp; Capture:</strong> Attacking intact enemy gates/walls breaches them into walkable rubble. Outnumbering defenders near flags, towers, or keeps flips ownership and paints territory on the overview map.</li>
+    </ul>
+    <h3>Offline Film Export</h3>
+    <p id="export-info">Use <strong>Export Film</strong> to record a clean WebM directly from the Canvas stage in browser, OR run <code>python3 tools/record_proof.py</code> for deterministic 1280&times;720 30fps H.264 MP4 via ffmpeg.</p>
+    <div style="text-align:right;margin-top:10px"><button id="btn-close-help" class="primary">Close</button></div>
+  </div>
+</div>
+
+<!-- ATLAS_ASSETS -->
+<!-- ATLAS_SCRIPTS -->
+</body>
+</html>

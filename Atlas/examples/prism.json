@@ -1,0 +1,65 @@
+[
+  {
+    "scene": "showcase_grand",
+    "realm": "tide",
+    "start": 1.0,
+    "length": 2.5,
+    "camera": [512, 256, 0.16]
+  },
+  {
+    "scene": "river_works",
+    "realm": "tide",
+    "start": 4.8,
+    "length": 3.2,
+    "camera": [266, 278, 1.55]
+  },
+  {
+    "scene": "river_ambush",
+    "realm": "tide",
+    "start": 7.6,
+    "length": 3.0,
+    "camera": [268, 272, 1.95]
+  },
+  {
+    "scene": "lava_bridge_battle",
+    "realm": "ember",
+    "start": 4.4,
+    "length": 3.2,
+    "camera": [694, 278, 1.45]
+  },
+  {
+    "scene": "lava_bridge_battle",
+    "realm": "ember",
+    "start": 5.8,
+    "length": 2.8,
+    "camera": [690, 272, 2.25]
+  },
+  {
+    "scene": "citadel_turnover",
+    "realm": "ember",
+    "start": 10.5,
+    "length": 3.0,
+    "camera": [748, 266, 1.05]
+  },
+  {
+    "scene": "showcase_grand",
+    "realm": "star",
+    "start": 7.8,
+    "length": 2.6,
+    "camera": [686, 272, 0.92]
+  },
+  {
+    "scene": "river_works",
+    "realm": "star",
+    "start": 5.2,
+    "length": 2.8,
+    "camera": [268, 274, 2.15]
+  },
+  {
+    "scene": "orbital_showcase",
+    "realm": "star",
+    "start": 10.0,
+    "length": 3.2,
+    "links": true
+  }
+]

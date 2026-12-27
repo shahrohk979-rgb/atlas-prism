@@ -1,0 +1,55 @@
+[
+  {
+    "scene": "orbital_showcase",
+    "start": 0,
+    "length": 7.5
+  },
+  {
+    "scene": "orbital_showcase",
+    "start": 10,
+    "length": 3.5,
+    "links": true
+  },
+  {
+    "scene": "river_works",
+    "start": 0,
+    "length": 3.2,
+    "camera": [
+      251,
+      297,
+      2.4
+    ]
+  },
+  {
+    "scene": "river_works",
+    "start": 3.2,
+    "length": 3.8,
+    "camera": [
+      273,
+      279,
+      2.45
+    ]
+  },
+  {
+    "scene": "river_works",
+    "start": 7,
+    "length": 3.5,
+    "links": true
+  },
+  {
+    "scene": "canal_district_base",
+    "start": 0,
+    "length": 3,
+    "district": true,
+    "camera": [
+      515,
+      242.5,
+      1.85
+    ]
+  },
+  {
+    "scene": "orbital_showcase",
+    "start": 15.5,
+    "length": 4.5
+  }
+]

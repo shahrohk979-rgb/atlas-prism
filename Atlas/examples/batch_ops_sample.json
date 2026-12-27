@@ -1,0 +1,8 @@
+{
+  "ops": [
+    { "op": "place_structure", "id": "agent_watchtower", "type": "tower_ballista", "x": 652, "y": 258, "owner": "emerald", "facing": 0 },
+    { "op": "paint_rect", "x0": 648, "y0": 265, "x1": 653, "y1": 265, "terrain": "ruins_floor", "owner": "emerald" },
+    { "op": "craft", "recipe": "plank", "count": 2 },
+    { "op": "set_camera_key", "key": { "id": "agent_cam", "t": 1.5, "cmd": "close", "x": 654, "y": 264, "zoom": 1.4, "easing": "smooth", "label": "Agent Shot" } }
+  ]
+}

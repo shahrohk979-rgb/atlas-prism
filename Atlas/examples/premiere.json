@@ -1,0 +1,9 @@
+[
+ {"scene":"lava_bridge_battle","realm":"ember","start":3.9,"length":3,"camera":[687,272,1.63],"cameraEnd":[690,272,2.51]},
+ {"scene":"river_works","realm":"tide","start":2.0,"length":3,"camera":[268,278,2.45],"cameraEnd":[264,278,2.06]},
+ {"scene":"lantern_reach","realm":"tide","start":0,"length":3,"camera":[338,226,1.22],"cameraEnd":[338,226,1.87]},
+ {"scene":"canal_district_base","district":true,"realm":"tide","start":0,"length":2.5,"camera":[500,231,3.7],"cameraEnd":[507,231,3.7]},
+ {"scene":"citadel_turnover","realm":"ember","start":7.5,"length":3,"camera":[748,266,1.25],"cameraEnd":[748,266,1.65]},
+ {"scene":"river_works","realm":"star","start":4.3,"length":2.5,"camera":[268,274,2.15],"cameraEnd":[268,274,1.75]},
+ {"scene":"orbital_showcase","realm":"star","start":0.2,"length":3.5}
+]

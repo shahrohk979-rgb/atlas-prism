@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "frame": { "x": 0, "y": 0, "w": 10, "h": 10 },
+  "layout": [
+    { "place": "house", "x": 1, "y": 1, "code": "process.exit(1)" }
+  ]
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "bad_eval_rule",
+    "when": { "mat": "wood", "expr": "eval('1+1')" },
+    "then": { "setMat": "stone" }
+  },
+  {
+    "id": "bad_proto_rule",
+    "__proto__": { "polluted": true },
+    "when": { "mat": "soil" },
+    "then": { "addHp": -10000 }
+  }
+]

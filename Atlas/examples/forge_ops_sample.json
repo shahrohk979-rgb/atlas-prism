@@ -1,0 +1,7 @@
+[
+  { "op": "place_structure", "id": "ex_wall_glass", "type": "wall_glass", "x": 652, "y": 266, "owner": "emerald" },
+  { "op": "set_material", "x": 652, "y": 268, "mat": "wood", "wet": 0.9, "heat": 0.1 },
+  { "op": "set_material", "x": 654, "y": 268, "mat": "wood", "wet": 0.05, "heat": 0.7 },
+  { "op": "trigger_pulse", "id": "ex_pulse", "t": 3.0, "x": 650, "y": 266, "radius": 8, "strength": 110 },
+  { "op": "set_group_boundary", "id": "emerald_main_bridge", "boundary": { "mode": "leash", "radius": 18 } }
+]

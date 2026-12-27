@@ -1,0 +1,32 @@
+[
+  {
+    "scene": "orbital_showcase",
+    "start": 0,
+    "length": 0.5,
+    "realm": "star"
+  },
+  {
+    "scene": "river_works",
+    "start": 4.8,
+    "length": 0.4,
+    "camera": [251, 297, 2.4],
+    "cameraEnd": [273, 279, 2.45],
+    "cameraEasing": "easeInOut",
+    "realm": "tide"
+  },
+  {
+    "scene": "canal_district_base",
+    "start": 0,
+    "length": 0.4,
+    "district": true,
+    "camera": [515, 242.5, 1.85],
+    "realm": "ember"
+  },
+  {
+    "scene": "river_works",
+    "start": 7,
+    "length": 0.4,
+    "links": true,
+    "realm": "star"
+  }
+]

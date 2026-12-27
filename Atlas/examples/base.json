@@ -1,0 +1,36 @@
+{
+  "schema": "ashen-atlas-scene/v1",
+  "id": "canal_district_base",
+  "name": "Empty Canvas — Funded District Charter",
+  "description": "Empty valid Atlas scene with sandbox disabled and enough starting stock to pay catalog construction costs for kit/city.json.",
+  "seed": 7,
+  "worldSize": [1024, 512],
+  "duration": 90,
+  "settings": {
+    "sandbox": false,
+    "lavaSinking": true,
+    "lavaSinkDuration": 0.65,
+    "captureTime": 0.35
+  },
+  "inventory": {
+    "wood": 200,
+    "stone": 700,
+    "earth": 200,
+    "ore": 100,
+    "crystal": 40,
+    "coal": 100,
+    "gold": 30,
+    "plank": 420,
+    "brick": 160,
+    "dressed_stone": 450,
+    "iron_ingot": 30,
+    "mortar": 50,
+    "reinforced_beam": 15,
+    "arcane_core": 8
+  },
+  "structures": [],
+  "groups": [],
+  "cellEdits": [],
+  "cameraKeys": [],
+  "customPrefabs": []
+}

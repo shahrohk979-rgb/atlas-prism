@@ -1,0 +1,6 @@
+{
+  "ops": [
+    { "op": "place_structure", "id": "ok_flag", "type": "flag", "x": 650, "y": 266, "owner": "emerald" },
+    { "op": "place_structure", "id": "bad_oob", "type": "nonexistent_tower", "x": 9999, "y": -5, "owner": "ghost_faction" }
+  ]
+}

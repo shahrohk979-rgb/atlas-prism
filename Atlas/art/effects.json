@@ -1,0 +1,67 @@
+{
+  "grid": 128,
+  "n": 24,
+  "fps": 24,
+  "pivot": [
+    64,
+    70
+  ],
+  "rows": [
+    {
+      "type": "hit_surface",
+      "surface": "stone"
+    },
+    {
+      "type": "hit_surface",
+      "surface": "wet"
+    },
+    {
+      "type": "hit_surface",
+      "surface": "wood"
+    },
+    {
+      "type": "hit_surface",
+      "surface": "steel"
+    },
+    {
+      "type": "hit_surface",
+      "surface": "glass"
+    },
+    {
+      "type": "hit_surface",
+      "surface": "molten"
+    },
+    {
+      "type": "blade",
+      "count": 1
+    },
+    {
+      "type": "bolt_impact",
+      "count": 1
+    },
+    {
+      "type": "breach",
+      "count": 1
+    },
+    {
+      "type": "splash_water",
+      "count": 1
+    },
+    {
+      "type": "splash_lava",
+      "count": 1
+    },
+    {
+      "type": "death_single",
+      "count": 1
+    },
+    {
+      "type": "death_mass",
+      "count": 9
+    },
+    {
+      "type": "fire",
+      "count": 1
+    }
+  ]
+}
